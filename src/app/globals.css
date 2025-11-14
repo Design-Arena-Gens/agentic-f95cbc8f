@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: 15 18 30;
+  --foreground: 228 229 233;
+  --muted: 120 120 140;
+  --card: 20 23 36;
+  --accent: 88 101 242;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: rgba(var(--background));
+  --color-foreground: rgba(var(--foreground));
+  --color-muted: rgba(var(--muted));
+  --color-card: rgba(var(--card));
+  --color-accent: rgba(var(--accent));
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  @apply bg-[#06070f];
+  color: rgba(var(--foreground));
+  font-family: var(--font-geist-sans);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(88, 101, 242, 0.2), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(0, 209, 255, 0.2), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 99, 132, 0.15), transparent 45%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(0px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(var(--accent), 0.35);
+  color: rgba(var(--foreground));
+}
